@@ -1,0 +1,14 @@
+# Backup dirs created by install.sh --backup
+.skill-backups/
+
+# Build / dist artifacts
+dist/
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Editor noise
+.idea/
+.vscode/
+*.swp
