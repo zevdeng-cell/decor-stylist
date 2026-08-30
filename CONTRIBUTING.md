@@ -13,7 +13,7 @@
 
 1. Fork 本仓库并创建功能分支:`git checkout -b feat/xxx`
 2. 修改 `decor-stylist/` 源目录(这是唯一事实来源)
-3. 更新 `CHANGELOG.md`、`VERSION` 与 `SKILL.md` frontmatter 中的 `metadata.version`(语义化版本:新功能 +minor,新场景/内容迭代 +patch)
+3. 更新 `CHANGELOG.md`、`VERSION` 与 `SKILL.md` / `SKILL.zh-CN.md` frontmatter 中的 `metadata.version`(语义化版本:新功能 +minor,新场景/内容迭代 +patch)
 4. 本地测试:在仓库根目录运行 `./install.sh --project` 后,在 Qoder/Claude Code/Codex 新会话中验证触发
 5. 提交并推送,创建 Pull Request
 

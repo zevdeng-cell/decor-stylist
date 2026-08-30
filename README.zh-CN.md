@@ -5,10 +5,11 @@
 **上传一张家里/庭院的照片,AI 帮你完成场景化装饰布置**
 空间分析 → 搭配方案 → AI 效果预览 → 购物清单
 
-[![Version](https://img.shields.io/badge/version-v1.0.0-blue)](VERSION)
+[![Version](https://img.shields.io/badge/version-v1.1.0-blue)](VERSION)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Claude%20Code%20%7C%20Qoder%20%7C%20Codex-lightgrey)](#-跨平台兼容)
-[![Language](https://img.shields.io/badge/lang-中文-orange)](SKILL.md)
+[![Language](https://img.shields.io/badge/lang-中文-orange)](SKILL.zh-CN.md)
+[![CI](https://img.shields.io/badge/CI-Auto%20Release-success)](.github/workflows/release.yml)
 
 **English version: [README.md](README.md)**
 
@@ -63,7 +64,8 @@
 
 ```
 decor-stylist/
-├── SKILL.md                      # 主工作流(五步法),含 YAML frontmatter
+├── SKILL.md                      # 主工作流(五步法,英文主版本,含 YAML frontmatter)
+├── SKILL.zh-CN.md                # 主工作流(中文镜像)
 ├── assets/                       # 内置场景参考图库(6 张 AI 风格基准图)
 │   ├── ref-birthday-adult.png    # 成人生日:黑金香槟
 │   ├── ref-birthday-kids.png     # 儿童生日:奶油黄雾蓝
@@ -75,7 +77,11 @@ decor-stylist/
     ├── analysis-framework.md     # 空间分析方法与输出 schema(渐进加载)
     ├── occasions.md              # 13 个场景 playbook(渐进加载)
     └── inspiration-sources.md    # 40+ 灵感平台 + 搜索关键词 + 联网检索指引(渐进加载)
-install.sh                        # 跨平台安装脚本
+install.sh                        # 跨平台安装脚本(--lang en|zh 选择主指令语言)
+.github/
+├── workflows/release.yml         # 自动发布:推送 v* tag → 打包 zip → 生成 Release
+├── ISSUE_TEMPLATE/               # Bug 报告 / 场景与功能请求模板
+└── PULL_REQUEST_TEMPLATE.md      # PR 模板
 README.md                         # 英文文档(English)
 README.zh-CN.md                   # 本文档(中文)
 CHANGELOG.md                      # 版本历史
@@ -92,6 +98,7 @@ VERSION                           # 当前版本号
 ./install.sh --claude   # 只装 Claude Code
 ./install.sh --qoder    # 只装 Qoder(自动识别 ~/.qoder 或 ~/.qoder-cn)
 ./install.sh --project  # 只装当前项目 .qoder/skills/
+./install.sh --lang zh  # 以中文 SKILL.zh-CN.md 作为主指令安装(默认英文)
 ./install.sh --backup   # 覆盖前备份旧版本到 .skill-backups/(默认不备份,源码即事实来源)
 ```
 
@@ -134,9 +141,11 @@ VERSION                           # 当前版本号
 
 社区驱动,欢迎共建:
 
-- **v1.1**:更多场景 playbook(社区投稿)、季节流行趋势刷新、参考图扩充
-- **v1.2**:购物清单接电商联盟 API(淘宝客 / 京东联盟 / Amazon PA-API)补实时价格与链接
-- **v1.3**:可插拔图像生成后端(Stability / Replicate / 本地 SD),方法论迁移为独立产品 prompt 层
+- **v1.2**:`references/` 手册翻译为英文(当前为中文)、更多场景 playbook(社区投稿)、季节流行趋势刷新
+- **v1.3**:购物清单接电商联盟 API(淘宝客 / 京东联盟 / Amazon PA-API)补实时价格与链接
+- **v1.4**:可插拔图像生成后端(Stability / Replicate / 本地 SD),方法论迁移为独立产品 prompt 层
+
+> ✅ 已落地:英文 SKILL.md + 中文镜像、GitHub Actions 自动发布、Issue / PR 模板。
 
 ## 🤝 贡献
 

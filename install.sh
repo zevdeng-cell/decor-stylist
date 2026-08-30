@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 # decor-stylist 跨平台安装脚本（Qoder / Codex / Claude Code）
-# 用法: ./install.sh [--codex|--claude|--qoder|--project|--all] [--backup]
-# 默认 --all 直接覆盖安装；--backup 时先备份旧版本到 .skill-backups/（点前缀目录不会被 skill 扫描加载）
+# 用法: ./install.sh [--codex|--claude|--qoder|--project|--all] [--lang en|zh] [--backup]
+# 默认 --all 直接覆盖安装；--lang 选择主指令语言（en=英文 SKILL.md 默认 / zh=中文 SKILL.zh-CN.md）；
+# --backup 时先备份旧版本到 .skill-backups/（点前缀目录不会被 skill 扫描加载）
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SRC="$SCRIPT_DIR/decor-stylist"
 SKILL_NAME="decor-stylist"
+LANG="en"
 
 TARGETS=()
 BACKUP=0
@@ -19,11 +21,18 @@ for arg in "$@"; do
     --qoder)   TARGETS+=("qoder") ;;
     --project) TARGETS+=("project") ;;
     --all)     TARGETS+=("codex" "claude" "qoder" "project") ;;
+    --lang)    LANG="${2:-en}"; shift ;;
+    --lang=*)  LANG="${arg#*=}" ;;
     --backup)  BACKUP=1 ;;
     *) echo "未知参数: $arg"; exit 1 ;;
   esac
 done
 [ ${#TARGETS[@]} -eq 0 ] && TARGETS=("codex" "claude" "qoder" "project")
+
+case "$LANG" in
+  en|zh) ;;
+  *) echo "错误: --lang 仅支持 en 或 zh（默认 en）"; exit 1 ;;
+esac
 
 if [ ! -f "$SRC/SKILL.md" ]; then
   echo "错误: 未找到 $SRC/SKILL.md，请在仓库根目录运行本脚本"
@@ -43,6 +52,10 @@ install_to() {
   fi
   mkdir -p "$(dirname "$dest")"
   cp -r "$SRC" "$dest"
+  if [ "$LANG" = "zh" ] && [ -f "$dest/SKILL.zh-CN.md" ]; then
+    cp "$dest/SKILL.zh-CN.md" "$dest/SKILL.md"
+    echo "  主指令已设为中文 (SKILL.zh-CN.md -> SKILL.md)"
+  fi
   echo "  安装成功 -> $dest"
 }
 

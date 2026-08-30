@@ -14,7 +14,7 @@
 
 - [ ] `CHANGELOG.md`
 - [ ] `VERSION`
-- [ ] `SKILL.md` frontmatter `metadata.version`
+- [ ] `SKILL.md` / `SKILL.zh-CN.md` frontmatter `metadata.version`
 
 ## 测试验证
 

@@ -1,5 +1,27 @@
 # Changelog
 
+## v1.1.0 — 2026-08-31
+
+开源社区版：国际化与自动化发布链路。
+
+### 新特性
+- **英文主指令**：`SKILL.md` 切换为英文主版本(国际开源规范)，中文原版保留为 `SKILL.zh-CN.md` 镜像
+- **安装语言选择**：`./install.sh --lang en|zh`，中文用户一条命令安装中文主指令
+- **GitHub Actions 自动发布**：推送 `v*` tag 自动打包 zip 并生成 Release（`.github/workflows/release.yml` + `.github/scripts/build_release.py`）
+- **Issue 模板**：Bug 报告 / 场景与功能请求双语模板 + `config.yml`（`.github/ISSUE_TEMPLATE/`）
+- **发布包完善**：zip 内新增 LICENSE 与 CONTRIBUTING.md
+
+### 文件构成
+- `decor-stylist/SKILL.md` — 主工作流(五步法，英文)
+- `decor-stylist/SKILL.zh-CN.md` — 主工作流(中文镜像)
+- `.github/workflows/release.yml` — 自动发布工作流
+- `.github/scripts/build_release.py` — zip 打包脚本
+- `.github/ISSUE_TEMPLATE/` — Issue 模板
+- `decor-stylist/references/` + `assets/` — 手册与参考图(同 v1.0.0)
+
+### 升级方式
+拉取最新代码 → `./install.sh --lang en`(默认)或 `--lang zh` → 同步各平台。
+
 ## v1.0.0 — 2026-08-30
 
 首个正式版本：跨平台（Qoder / Codex / Claude Code）空间装饰搭配 Agent。

@@ -5,10 +5,11 @@
 **Turn a single room/courtyard photo into a complete, ready-to-execute decoration plan.**
 Space Analysis → Styling Plan → AI Preview → Shopping List
 
-[![Version](https://img.shields.io/badge/version-v1.0.0-blue)](VERSION)
+[![Version](https://img.shields.io/badge/version-v1.1.0-blue)](VERSION)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Claude%20Code%20%7C%20Qoder%20%7C%20Codex-lightgrey)](#-cross-platform-compatibility)
-[![Language](https://img.shields.io/badge/lang-English%20%2F%20Chinese-orange)](SKILL.md)
+[![Language](https://img.shields.io/badge/lang-English%20%2F%20%E4%B8%AD%E6%96%87-orange)](SKILL.md)
+[![CI](https://img.shields.io/badge/CI-Auto%20Release-success)](.github/workflows/release.yml)
 
 **中文版文档: [README.zh-CN.md](README.zh-CN.md)**
 
@@ -64,7 +65,8 @@ All the user has to do: **take a photo of a space + say what the occasion is** (
 
 ```
 decor-stylist/
-├── SKILL.md                      # Main 5-step workflow (YAML frontmatter)
+├── SKILL.md                      # Main 5-step workflow (English, YAML frontmatter)
+├── SKILL.zh-CN.md                # Chinese mirror of the main workflow
 ├── assets/                       # 6 built-in AI scene reference images
 │   ├── ref-birthday-adult.png    # Adult birthday: black & gold champagne
 │   ├── ref-birthday-kids.png     # Kids birthday: cream yellow & mist blue
@@ -76,8 +78,13 @@ decor-stylist/
     ├── analysis-framework.md     # Space analysis method & output schema (progressive load)
     ├── occasions.md              # 13 occasion playbooks (progressive load)
     └── inspiration-sources.md    # 40+ inspiration platforms + keywords + search guide (progressive load)
-install.sh                        # Cross-platform installer
+install.sh                        # Cross-platform installer (--lang en|zh)
+.github/
+├── workflows/release.yml         # Auto-release: tag v* → build zip → publish Release
+├── ISSUE_TEMPLATE/               # Bug report & feature request templates
+└── PULL_REQUEST_TEMPLATE.md      # PR template
 README.md                         # This document
+README.zh-CN.md                   # 中文文档
 CHANGELOG.md                      # Version history
 VERSION                           # Current version
 ```
@@ -92,6 +99,7 @@ Run from the repo root (Git Bash / macOS / Linux):
 ./install.sh --claude   # Claude Code only
 ./install.sh --qoder    # Qoder only (auto-detects ~/.qoder or ~/.qoder-cn)
 ./install.sh --project  # Current project .qoder/skills/ only
+./install.sh --lang zh  # Install the Chinese SKILL.zh-CN.md as the main instruction
 ./install.sh --backup   # Back up old versions to .skill-backups/ before overwrite
 ```
 
@@ -134,9 +142,11 @@ The core workflow is **purely instruction-driven** and doesn't depend on any spe
 
 Community-driven — help shape the next version:
 
-- **v1.1**: more occasion playbooks (community submissions), seasonal trend refresh, richer reference image set
-- **v1.2**: shopping-list e-commerce affiliate integration (Taobao Alliance / JD Alliance / Amazon PA-API) for live prices & links
-- **v1.3**: pluggable image-gen backends (Stability / Replicate / local SD) and a web-app port of the methodology as a prompt layer
+- **v1.2**: English translations of `references/` manuals (currently Chinese), more occasion playbooks (community submissions), seasonal trend refresh
+- **v1.3**: shopping-list e-commerce affiliate integration (Taobao Alliance / JD Alliance / Amazon PA-API) for live prices & links
+- **v1.4**: pluggable image-gen backends (Stability / Replicate / local SD) and a web-app port of the methodology as a prompt layer
+
+> ✅ Already shipped: English SKILL.md + Chinese mirror, auto-release via GitHub Actions, Issue/PR templates.
 
 ## 🤝 Contributing
 
