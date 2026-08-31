@@ -1,6 +1,6 @@
 ---
 name: decor-stylist
-description: 空间装饰搭配师 — 上传家里或庭院照片，分析空间并生成生日、节日（春节/圣诞/万圣节/中秋/七夕）、毕业典礼、求婚、宝宝宴、派对等场景的装饰布置方案、AI 效果预览图和购物清单。Use when the user uploads a room or courtyard photo and asks for decoration/styling advice for birthdays, festivals, graduation, proposals, baby showers, or parties. Triggers: 装饰、布置、装扮、派对布置、节日装饰、生日布置、毕业布置、求婚布置、宝宝宴、decoration, party styling, festive decor.
+description: "空间装饰搭配师 — 上传家里或庭院照片，分析空间并生成生日、节日（春节/圣诞/万圣节/中秋/七夕）、毕业典礼、求婚、宝宝宴、派对等场景的装饰布置方案、AI 效果预览图和购物清单。Use when the user uploads a room or courtyard photo and asks for decoration/styling advice for birthdays, festivals, graduation, proposals, baby showers, or parties. Triggers: 装饰、布置、装扮、派对布置、节日装饰、生日布置、毕业布置、求婚布置、宝宝宴、decoration, party styling, festive decor."
 metadata:
   version: 1.1.0
   channel: qomoor.com
