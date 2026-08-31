@@ -1,6 +1,6 @@
 ---
 name: decor-stylist
-description: AI Space Decor Stylist — upload a room or courtyard photo, analyze the space and produce a complete decoration plan, AI preview image and shopping list for birthdays, festivals (Chinese New Year / Christmas / Halloween / Mid-Autumn / Qixi), graduation, proposals, baby showers and parties. Use when the user uploads a room or courtyard photo and asks for decoration/styling advice for birthdays, festivals, graduation, proposals, baby showers, or parties. Triggers: 装饰、布置、装扮、派对布置、节日装饰、生日布置、毕业布置、求婚布置、宝宝宴、decoration, party styling, festive decor.
+description: "AI Space Decor Stylist — upload a room or courtyard photo, analyze the space and produce a complete decoration plan, AI preview image and shopping list for birthdays, festivals (Chinese New Year / Christmas / Halloween / Mid-Autumn / Qixi), graduation, proposals, baby showers and parties. Use when the user uploads a room or courtyard photo and asks for decoration/styling advice for birthdays, festivals, graduation, proposals, baby showers, or parties. Triggers: 装饰、布置、装扮、派对布置、节日装饰、生日布置、毕业布置、求婚布置、宝宝宴、decoration, party styling, festive decor."
 metadata:
   version: 1.1.0
   channel: qomoor.com
