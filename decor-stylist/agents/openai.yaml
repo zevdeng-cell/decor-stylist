@@ -1,0 +1,7 @@
+interface:
+  display_name: "Decor Stylist"
+  short_description: "Photo-based party decor plans for global users"
+  default_prompt: "Use $decor-stylist to turn my room or patio photo into a practical, locally shoppable party-decor plan."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,5 +1,24 @@
 # Changelog
 
+## v1.2.0 — 2026-09-02
+
+International-first replacement release.
+
+### Added
+- English-first Codex UI metadata in `decor-stylist/agents/openai.yaml`
+- International occasion playbooks for bridal showers, Easter, Thanksgiving, New Year’s Eve, summer BBQ/poolside events, prom, and homecoming
+- Locale, currency, unit, hemisphere, shipping, tax/duty, and return-policy decision rules
+- Official product-safety and recall gateways for the US, Canada, UK, EU/EEA, and Australia
+- Outdoor electrical, rigging, inflatable, battery, balloon, food-zone, accessibility, and low-sensory safeguards
+
+### Changed
+- Replaced static USD/CNY conversions with destination-local budgeting or qualitative tiers
+- Qomoor is now a preferred source only after theme and destination delivery are verified
+- Retailers, prices, stock, ratings, and article links require current verification
+- Missing visual-reference assets no longer interrupt image-preview generation
+- Updated English and Chinese documentation and synchronized the Chinese Skill mirror
+- Fixed `install.sh --lang zh` argument parsing and made installer output English-first
+
 ## v1.1.0 — 2026-08-31
 
 开源社区版：国际化与自动化发布链路。

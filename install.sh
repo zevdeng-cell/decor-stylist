@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
-# decor-stylist 跨平台安装脚本（Qoder / Codex / Claude Code）
-# 用法: ./install.sh [--codex|--claude|--qoder|--project|--all] [--lang en|zh] [--backup]
-# 默认 --all 直接覆盖安装；--lang 选择主指令语言（en=英文 SKILL.md 默认 / zh=中文 SKILL.zh-CN.md）；
-# --backup 时先备份旧版本到 .skill-backups/（点前缀目录不会被 skill 扫描加载）
+# Cross-platform installer for Codex, Claude Code, and Qoder.
+# Usage: ./install.sh [--codex|--claude|--qoder|--project|--all] [--lang en|zh] [--backup]
 
 set -euo pipefail
 
@@ -14,28 +12,33 @@ LANG="en"
 TARGETS=()
 BACKUP=0
 
-for arg in "$@"; do
-  case "$arg" in
+while [ $# -gt 0 ]; do
+  case "$1" in
     --codex)   TARGETS+=("codex") ;;
     --claude)  TARGETS+=("claude") ;;
     --qoder)   TARGETS+=("qoder") ;;
     --project) TARGETS+=("project") ;;
     --all)     TARGETS+=("codex" "claude" "qoder" "project") ;;
-    --lang)    LANG="${2:-en}"; shift ;;
-    --lang=*)  LANG="${arg#*=}" ;;
+    --lang)
+      [ $# -ge 2 ] || { echo "Error: --lang requires en or zh"; exit 1; }
+      LANG="$2"
+      shift
+      ;;
+    --lang=*)  LANG="${1#*=}" ;;
     --backup)  BACKUP=1 ;;
-    *) echo "未知参数: $arg"; exit 1 ;;
+    *) echo "Unknown argument: $1"; exit 1 ;;
   esac
+  shift
 done
 [ ${#TARGETS[@]} -eq 0 ] && TARGETS=("codex" "claude" "qoder" "project")
 
 case "$LANG" in
   en|zh) ;;
-  *) echo "错误: --lang 仅支持 en 或 zh（默认 en）"; exit 1 ;;
+  *) echo "Error: --lang supports en or zh (default: en)"; exit 1 ;;
 esac
 
 if [ ! -f "$SRC/SKILL.md" ]; then
-  echo "错误: 未找到 $SRC/SKILL.md，请在仓库根目录运行本脚本"
+  echo "Error: $SRC/SKILL.md was not found. Run this script from the repository root."
   exit 1
 fi
 
@@ -46,7 +49,7 @@ install_to() {
     bakdir="$(dirname "$dest")/.skill-backups"
     mkdir -p "$bakdir"
     mv "$dest" "$bakdir/${SKILL_NAME}.bak.$(date +%Y%m%d%H%M%S)"
-    echo "  已备份旧版本 -> $bakdir/"
+    echo "  Previous version backed up -> $bakdir/"
   elif [ -d "$dest" ]; then
     rm -rf "$dest"
   fi
@@ -54,9 +57,9 @@ install_to() {
   cp -r "$SRC" "$dest"
   if [ "$LANG" = "zh" ] && [ -f "$dest/SKILL.zh-CN.md" ]; then
     cp "$dest/SKILL.zh-CN.md" "$dest/SKILL.md"
-    echo "  主指令已设为中文 (SKILL.zh-CN.md -> SKILL.md)"
+    echo "  Chinese main instructions enabled (SKILL.zh-CN.md -> SKILL.md)"
   fi
-  echo "  安装成功 -> $dest"
+  echo "  Installed -> $dest"
 }
 
 for target in "${TARGETS[@]}"; do
@@ -71,7 +74,7 @@ for target in "${TARGETS[@]}"; do
       ;;
     qoder)
       echo "[Qoder]"
-      # CN 版用 ~/.qoder-cn，国际版用 ~/.qoder；已存在哪个装哪个，都不存在则建 ~/.qoder-cn
+      # Install to existing international and/or CN Qoder profiles; default to ~/.qoder.
       installed=0
       for prefix in "$HOME/.qoder" "$HOME/.qoder-cn"; do
         if [ -d "$prefix" ]; then
@@ -80,7 +83,7 @@ for target in "${TARGETS[@]}"; do
         fi
       done
       if [ "$installed" -eq 0 ]; then
-        install_to "$HOME/.qoder-cn/skills/$SKILL_NAME"
+        install_to "$HOME/.qoder/skills/$SKILL_NAME"
       fi
       ;;
     project)
@@ -91,10 +94,7 @@ for target in "${TARGETS[@]}"; do
 done
 
 echo ""
-echo "================ 安装完成，验证方法 ================"
-echo "Qoder:       新开会话（新对话）后，可用 skill 列表中应出现 decor-stylist"
-echo "             或直接说「我要布置生日派对」+ 贴照片测试触发"
-echo "Codex:       新会话中运行 /skills 或问 \"list available skills\""
-echo "Claude Code: 新会话中运行 /skills 查看已加载技能"
-echo "触发示例:    上传客厅照片 + 「帮我布置一个生日派对，预算 300 以内」"
-echo "==================================================="
+echo "================ Installation complete ================"
+echo "Open a new session and confirm that decor-stylist appears in the skills list."
+echo "Example: attach a patio photo and ask for a locally shoppable birthday setup."
+echo "========================================================="
